@@ -36,6 +36,24 @@ private void makeRecycler(ArrayList<Exercise> list) {
     recyclerView.setLayoutManager(linearLayoutManager);
     listAdapter = new DBListAdapter(list);
     recyclerView.setAdapter(listAdapter);
+
+    listAdapter.setItemClickListener(new DBListAdapter.OnItemClickListener() {
+        @Override
+        public void onClick(Exercise target, int position) {
+            Intent intentOfClicked = new Intent(getApplication(), PopupActivity.class);
+            intentOfClicked.putExtra("IS_ADD_FLAG", false);
+            intentOfClicked.putExtra("IS_ONLY_READ", true);
+            intentOfClicked.putExtra("SELECTED_DATE", target.getDate());
+            intentOfClicked.putExtra("SEQ", target.getSeq());
+            intentOfClicked.putExtra("TYPE", target.getType());
+            intentOfClicked.putExtra("NAME", target.getName());
+            intentOfClicked.putExtra("SET_NUM", target.getSetNum());
+            intentOfClicked.putExtra("VOLUME", target.getVolume());
+            intentOfClicked.putExtra("NUMBER", target.getNumber());
+
+            launcher.launch(intentOfClicked);
+        }
+    });
 }
 ```
 
