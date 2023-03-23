@@ -1,7 +1,7 @@
 ## 설명
 RecyclerView의 구조 상 목록을 재활용하기에 임의의 목록의 CheckBox를 체크 했을 때 해당 목록이 재활용돼서 만들어진 새로운 목록의 CheckBox가 체크돼서 CheckBox의 본질이 흐려지지 않도록 CheckBox 체크 시 목록의 순서를 key로 삼고, seq를 value를 삼은 Map을 만들고, Map을 기반으로 CheckBox의 체크 여부를 결정했다.
 
-## DBListAdapter.java
+## DBListAdapter
 ``` java
 private ArrayList<Exercise> localDataSet;
 private HashMap<Integer, String> checkedMap = new HashMap<>();  //해당 행의 체크 여부
